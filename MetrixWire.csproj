@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Multi-target so the package works on modern .NET LTS lines. -->
+    <TargetFrameworks>net6.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- NuGet package identity: `dotnet add package MetrixWire`. -->
+    <PackageId>MetrixWire</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>MetrixWire</Authors>
+    <Description>Zero-config APM SDK for .NET. Auto-instruments ASP.NET Core, EF Core, ADO.NET/SqlClient and outbound HttpClient via DiagnosticSource — no manual span API.</Description>
+    <PackageTags>apm;observability;tracing;diagnostics;aspnetcore;efcore</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- The startup hook must be discoverable in the global namespace, so we
+         disable nothing special here — StartupHook.cs lives outside a namespace. -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyName>MetrixWire</AssemblyName>
+    <RootNamespace>MetrixWire</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Core instrumentation needs NO third-party runtime dependencies:
+       System.Diagnostics.DiagnosticSource, System.Net.Http and
+       System.Threading.Channels are all in-box on net6.0+.
+
+       The optional AddMetrixWire() DI one-liner needs only the lightweight
+       *.Abstractions packages (interfaces, no implementation) so the SDK stays
+       usable in any host without dragging in ASP.NET Core. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="6.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="6.0.0" />
+  </ItemGroup>
+
+</Project>
