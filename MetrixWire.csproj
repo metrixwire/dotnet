@@ -9,7 +9,7 @@
 
     <!-- NuGet package identity: `dotnet add package MetrixWire`. -->
     <PackageId>MetrixWire</PackageId>
-    <Version>0.2.0</Version>
+    <Version>0.2.3</Version>
     <Authors>MetrixWire</Authors>
     <Description>Zero-config APM SDK for .NET. Auto-instruments ASP.NET Core, EF Core, ADO.NET/SqlClient and outbound HttpClient via DiagnosticSource — no manual span API.</Description>
     <PackageTags>apm;observability;tracing;diagnostics;aspnetcore;efcore</PackageTags>
