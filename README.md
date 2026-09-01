@@ -22,7 +22,7 @@ so there are zero code changes. Point `DOTNET_STARTUP_HOOKS` at the installed
 ```bash
 export DOTNET_STARTUP_HOOKS=/path/to/MetrixWire.dll
 export METRIXWIRE_KEY=mw_your_key
-export METRIXWIRE_ENDPOINT=http://localhost:3000   # optional; /ingest is appended
+export METRIXWIRE_ENDPOINT=https://metrixwire.com   # optional; /ingest is appended
 dotnet run                                         # or: dotnet YourApp.dll
 ```
 
@@ -60,7 +60,7 @@ builder.Services.AddMetrixWire(builder.Configuration);
 {
   "MetrixWire": {
     "ApiKey": "mw_your_key",
-    "Endpoint": "http://localhost:3000",
+    "Endpoint": "https://metrixwire.com",
     "Enabled": true
   }
 }
@@ -100,7 +100,7 @@ the `MetrixWire` config section which takes precedence):
 | Env var | Config key | Default | Meaning |
 |---|---|---|---|
 | `METRIXWIRE_KEY` | `MetrixWire:ApiKey` | *(none)* | Your project API key. **Required** — without it the SDK stays disabled (with a warning). |
-| `METRIXWIRE_ENDPOINT` | `MetrixWire:Endpoint` | `http://localhost:3000/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. |
+| `METRIXWIRE_ENDPOINT` | `MetrixWire:Endpoint` | `https://metrixwire.com/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. |
 | `METRIXWIRE_ENABLED` | `MetrixWire:Enabled` | `true` | Master switch. Set to `false` to disable entirely. |
 
 ## Escape hatch (optional)

@@ -11,7 +11,7 @@ namespace MetrixWire
     /// </summary>
     internal sealed class Config
     {
-        internal const string DefaultEndpoint = "http://localhost:3000/ingest";
+        internal const string DefaultEndpoint = "https://metrixwire.com/ingest";
         internal const int FlushIntervalMs = 5000;
         internal const int TimeoutMs = 3000;
         internal const int MaxBatch = 20;
