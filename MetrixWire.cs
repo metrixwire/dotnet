@@ -112,6 +112,10 @@ namespace MetrixWire
                     deltaMb = endMb; // a GC ran mid-request; report current footprint
                 }
                 trace.PutMeta("memoryMb", (long)Math.Round(deltaMb));
+                if (statusCode > 0)
+                {
+                    trace.PutMeta("statusCode", statusCode);
+                }
 
                 // AttachException may already have marked it as error — keep that.
                 if (statusCode >= 500)
@@ -195,7 +199,8 @@ namespace MetrixWire
         }
 
         /// <summary>Attach an exception to the trace for the given Activity (or the current one) and flag it as an error.</summary>
-        internal static void AttachException(Activity activity, Exception e)
+        /// <param name="handled">true when middleware caught it and answered 5xx itself</param>
+        internal static void AttachException(Activity activity, Exception e, bool handled = false)
         {
             try
             {
@@ -214,6 +219,10 @@ namespace MetrixWire
                     ["message"] = string.IsNullOrEmpty(e.Message) ? e.GetType().FullName : e.Message,
                     ["stack"] = FirstStackLines(e, 8),
                 };
+                if (handled)
+                {
+                    ex["handled"] = true;
+                }
                 trace.PutMeta("exception", ex);
                 trace.MarkError();
             }

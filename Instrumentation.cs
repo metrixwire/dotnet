@@ -131,13 +131,17 @@ namespace MetrixWire
                         MetrixWire.EndTrace(a, status);
                         break;
                     }
+                    // UseExceptionHandler (HandledException) and the developer
+                    // exception page (Diagnostics.UnhandledException) catch it and
+                    // answer 5xx themselves; Hosting.UnhandledException escaped.
+                    case "Microsoft.AspNetCore.Diagnostics.HandledException":
                     case "Microsoft.AspNetCore.Diagnostics.UnhandledException":
                     case "Microsoft.AspNetCore.Hosting.UnhandledException":
                     {
                         Exception ex = ReadProperty<Exception>(evt.Value, "exception");
                         if (ex != null)
                         {
-                            MetrixWire.AttachException(Activity.Current, ex);
+                            MetrixWire.AttachException(Activity.Current, ex, evt.Key.StartsWith("Microsoft.AspNetCore.Diagnostics.", StringComparison.Ordinal));
                         }
                         break;
                     }
