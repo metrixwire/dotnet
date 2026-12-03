@@ -133,6 +133,10 @@ namespace MetrixWire
                     traceMaps.Add(t.ToMap());
                 }
                 var body = new Dictionary<string, object> { ["traces"] = traceMaps };
+                if (!string.IsNullOrEmpty(_config.EnvironmentName))
+                {
+                    body["environment"] = _config.EnvironmentName;
+                }
                 byte[] payload = Utf8.GetBytes(Json.Write(body));
 
                 using (var req = new HttpRequestMessage(HttpMethod.Post, _config.Endpoint))

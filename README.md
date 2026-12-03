@@ -22,7 +22,6 @@ so there are zero code changes. Point `DOTNET_STARTUP_HOOKS` at the installed
 ```bash
 export DOTNET_STARTUP_HOOKS=/path/to/MetrixWire.dll
 export METRIXWIRE_KEY=mw_your_key
-export METRIXWIRE_ENDPOINT=https://metrixwire.com   # optional; /ingest is appended
 dotnet run                                         # or: dotnet YourApp.dll
 ```
 
@@ -100,8 +99,10 @@ the `MetrixWire` config section which takes precedence):
 | Env var | Config key | Default | Meaning |
 |---|---|---|---|
 | `METRIXWIRE_KEY` | `MetrixWire:ApiKey` | *(none)* | Your project API key. **Required** — without it the SDK stays disabled (with a warning). |
-| `METRIXWIRE_ENDPOINT` | `MetrixWire:Endpoint` | `https://metrixwire.com/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. |
+| `METRIXWIRE_ENDPOINT` | `MetrixWire:Endpoint` | `https://metrixwire.com/ingest` | Ingest URL. A base URL is fine — `/ingest` is appended if missing. Only needed for a self-hosted instance — the default is MetrixWire. |
 | `METRIXWIRE_ENABLED` | `MetrixWire:Enabled` | `true` | Master switch. Set to `false` to disable entirely. |
+| `METRIXWIRE_ENVIRONMENT` | — | *(none)* | Free-form label for where the app runs (`production`, `staging`, a client's name…). Data and issues are then kept per environment. |
+| `METRIXWIRE_VISITOR` | — | `on` | Set to `off` to stop forwarding visitor details (device, language, location headers). The IP address is never stored. |
 
 ## Escape hatch (optional)
 

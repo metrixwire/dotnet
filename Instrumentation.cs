@@ -110,7 +110,15 @@ namespace MetrixWire
                             {
                                 a = new Activity("MetrixWire.HttpRequestIn").Start();
                             }
-                            MetrixWire.StartTrace(a, info.Route, info.Method);
+                            Trace opened = MetrixWire.StartTrace(a, info.Route, info.Method);
+                            if (opened != null && MetrixWire.CaptureVisitor)
+                            {
+                                IDictionary<string, object> visitor = Visitor.FromHttpContext(info.HttpContext);
+                                if (visitor != null)
+                                {
+                                    opened.PutMeta("visitor", visitor);
+                                }
+                            }
                         }
                         break;
                     }
@@ -343,6 +351,7 @@ namespace MetrixWire
             internal string Method;
             internal string Route;
             internal int StatusCode;
+            internal object HttpContext;
         }
 
         /// <summary>
@@ -387,7 +396,7 @@ namespace MetrixWire
                     }
                 }
 
-                return new HttpContextInfo { Method = method, Route = route, StatusCode = status };
+                return new HttpContextInfo { Method = method, Route = route, StatusCode = status, HttpContext = httpContext };
             }
             catch
             {

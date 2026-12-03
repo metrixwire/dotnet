@@ -4,7 +4,8 @@ namespace MetrixWire
 {
     /// <summary>
     /// Immutable SDK configuration. Read from environment variables
-    /// (METRIXWIRE_KEY / METRIXWIRE_ENDPOINT / METRIXWIRE_ENABLED), with optional
+    /// (METRIXWIRE_KEY / METRIXWIRE_ENDPOINT / METRIXWIRE_ENABLED / METRIXWIRE_ENVIRONMENT /
+    /// METRIXWIRE_VISITOR), with optional
     /// overrides supplied programmatically (e.g. from appsettings.json via
     /// <c>AddMetrixWire</c>). Zero-config: the only thing a user must supply is the
     /// API key.
@@ -23,8 +24,15 @@ namespace MetrixWire
         internal int FlushIntervalMilliseconds { get; }
         internal int MaxBatchSize { get; }
 
+        /// <summary>Free-form label for where this app runs (production, staging, …).</summary>
+        internal string EnvironmentName { get; }
+
+        /// <summary>Forward request context (client IP, user agent, …). METRIXWIRE_VISITOR=off disables it.</summary>
+        internal bool CaptureVisitor { get; }
+
         internal Config(string apiKey, string endpoint, bool enabled,
-            int timeoutMs = TimeoutMs, int flushIntervalMs = FlushIntervalMs, int maxBatch = MaxBatch)
+            int timeoutMs = TimeoutMs, int flushIntervalMs = FlushIntervalMs, int maxBatch = MaxBatch,
+            string environment = null, bool captureVisitor = true)
         {
             ApiKey = apiKey ?? "";
             Endpoint = NormalizeEndpoint(endpoint);
@@ -33,6 +41,9 @@ namespace MetrixWire
             TimeoutMilliseconds = timeoutMs;
             FlushIntervalMilliseconds = flushIntervalMs;
             MaxBatchSize = maxBatch;
+            string env = (environment ?? "").Trim();
+            EnvironmentName = env.Length > 64 ? env.Substring(0, 64) : env;
+            CaptureVisitor = captureVisitor;
         }
 
         /// <summary>Build the config from environment variables.</summary>
@@ -51,7 +62,9 @@ namespace MetrixWire
             string apiKey = Coalesce(apiKeyOverride, Env("METRIXWIRE_KEY"), "");
             string endpoint = Coalesce(endpointOverride, Env("METRIXWIRE_ENDPOINT"), DefaultEndpoint);
             bool enabled = enabledOverride ?? ParseBool(Env("METRIXWIRE_ENABLED"), true);
-            return new Config(apiKey, endpoint, enabled);
+            string environment = Coalesce(Env("METRIXWIRE_ENVIRONMENT"), "");
+            bool visitor = ParseBool(Env("METRIXWIRE_VISITOR"), true);
+            return new Config(apiKey, endpoint, enabled, environment: environment, captureVisitor: visitor);
         }
 
         /// <summary>Accept either a base URL or a full /ingest URL.</summary>

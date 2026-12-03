@@ -64,6 +64,8 @@ namespace MetrixWire
             }
         }
 
+        internal static bool CaptureVisitor => _config != null && _config.CaptureVisitor;
+
         internal static bool IsEnabled => _initialized && _config != null && _config.Enabled;
 
         // ── trace lifecycle (internal, called by the ASP.NET Core listener) ────────
